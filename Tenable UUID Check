@@ -1,0 +1,12 @@
+//Remotely retrieve the Tenable UUID (unique identifier) asset tag from the Windows Registry on one or more remote target machines//
+
+Invoke-Command -ComputerName "Remote_Host" -ScriptBlock {
+  Get-ItemProperty -Path "HKLM:\SOFTWARE\Tenable" -Name "TAG"
+}
+
+//If you want to run multiple host at a time//
+
+$Computers= "Remote_Host","Remost_Host"
+Invoke-Command -ComputerName $Computers -ScriptBlock {
+  Get-ItemProperty -Path "HKLM:\SOFTWARE\Tenable" -Name "TAG" -ErrorAction SilentlyContinue |
+} | Select-Object PSComputerName,Tenable_UUID
