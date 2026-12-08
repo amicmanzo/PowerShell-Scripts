@@ -1,0 +1,3 @@
+//Pull exact date and time the object's entry was first written into the domain controller's database//
+
+Get-ADObject -Filter "Name -eq 'COMPUTER_NAME'" -Properties WhenCreated | Select-Object Name, ObjectClass, WhenCreated
